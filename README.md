@@ -6,7 +6,20 @@ The Crimson Scales goes Digital!
 
 As you might know, The Crimson Scales, created by Boardgame613, is the famous fan-made expansion for Gloomhaven. It had multiple printing runs, and has been enjoyed by a lot of gamers worldwide. There have been many requests for a third printing, but unfortunately that has not happened yet...
 
-Available for both Windows and Android, you can play from the comfort of your computer or even on the go on your commute!
+Available for Windows, macOS, Android, and iPad (iOS), you can play from the comfort of your computer or even on the go on your commute!
+
+### Building desktop and mobile clients
+
+Exports are configured in [`Game/export_presets.cfg`](Game/export_presets.cfg). Detailed steps are documented in [`docs/mac_ios_builds.md`](docs/mac_ios_builds.md). To build the macOS app bundle zip and the iPad (iOS) Xcode project archive from the command line:
+
+1. Install Godot **4.4.1 .NET** along with the official export templates. `./scripts/install_godot.sh` downloads the matching
+   Linux binary and makes it available as `tools/godot4` for automated builds.
+2. Point the `GODOT_BIN` environment variable at the Godot binary you installed if it is not named `godot4` or if you are using
+   a non-Linux platform.
+3. Run `./scripts/export.sh macos` to create `Build/mac/TheCrimsonScales_0.4.1.zip`.
+4. Run `./scripts/export.sh ios` to create `Build/ios/TheCrimsonScales_0.4.1.xcodeproj.zip`.
+
+The macOS archive contains a signed-or-signable `.app` bundle. The iOS export contains an Xcode project that must be opened on a macOS machine for signing and packaging into an `.ipa` before submission to TestFlight or sideloading onto an iPad.
 
 ## Installation
 Builds can be downloaded on [itch.io](https://bas-hoogeboom.itch.io/the-crimson-scales).
